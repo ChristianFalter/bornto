@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BORN TO — Express, not suppress</title>
+<meta name="description" content="BORN TO — більше, ніж бренд одягу. Український бренд про свободу самовираження та розмови без табу. Перша колекція скоро.">
+<meta property="og:title" content="BORN TO — Express, not suppress">
+<meta property="og:description" content="Більше, ніж бренд одягу. Перша колекція скоро.">
+<meta property="og:url" content="https://bornto.co/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#EDECE9">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EDECE9; --ink:#111; --muted:#55524E; --red:#E0261B; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { height:100%; }
+  body {
+    background:var(--bg); color:var(--ink);
+    font:400 16px/1.5 Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height:100svh; display:flex; flex-direction:column;
+    padding:clamp(18px,3vw,36px) clamp(18px,4vw,56px);
+    -webkit-font-smoothing:antialiased;
+  }
+  .top, .foot {
+    display:flex; justify-content:space-between; gap:16px;
+    font:500 12px/1.3 Inter, sans-serif; letter-spacing:.06em; text-transform:uppercase;
+  }
+  .top .num { color:var(--red); }
+  main { flex:1; display:flex; flex-direction:column; justify-content:center; padding:clamp(28px,6vh,72px) 0; }
+  h1 {
+    font:700 clamp(96px,25vw,420px)/.82 Oswald, "Arial Narrow", Impact, sans-serif;
+    color:var(--red); text-transform:uppercase; letter-spacing:-.01em;
+    margin-left:-.04em; white-space:nowrap;
+  }
+  .row {
+    display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(24px,5vw,80px);
+    align-items:end; margin-top:clamp(24px,5vh,56px);
+  }
+  .lead { max-width:30em; font-size:clamp(15px,1.25vw,18px); color:var(--muted); }
+  .lead b { color:var(--ink); font-weight:500; }
+  .slogan {
+    display:flex; align-items:center; gap:14px;
+    font:700 clamp(26px,3.4vw,48px)/1 Oswald, "Arial Narrow", sans-serif; text-transform:uppercase;
+  }
+  .slogan svg { width:1.1em; height:1.1em; flex:none; }
+  .soon {
+    margin-top:18px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px;
+    font:500 13px/1.3 Inter, sans-serif; letter-spacing:.06em; text-transform:uppercase;
+  }
+  .soon .dot { width:8px; height:8px; border-radius:50%; background:var(--red); display:inline-block; margin-right:8px; animation:pulse 1.6s ease-in-out infinite; }
+  .btn {
+    display:inline-flex; align-items:center; gap:10px; text-decoration:none;
+    background:var(--ink); color:var(--bg); padding:12px 18px; border-radius:999px;
+    transition:background .2s;
+  }
+  .btn:hover { background:var(--red); }
+  .btn svg { width:16px; height:16px; }
+  .foot { color:var(--muted); }
+  @keyframes pulse { 50% { opacity:.25; } }
+  @media (max-width:760px) {
+    .row { grid-template-columns:1fr; align-items:start; }
+    h1 { white-space:normal; }
+  }
+  @media (prefers-reduced-motion:reduce) { .soon .dot { animation:none; } }
+</style>
+</head>
+<body>
+  <header class="top">
+    <span>Born to break the silence</span>
+    <span class="num">(01)</span>
+  </header>
+
+  <main>
+    <h1>Born to</h1>
+    <div class="row">
+      <p class="lead"><b>Більше, ніж бренд одягу.</b> Це спосіб говорити про те, що досі залишається під табу. Через моду, мистецтво та сміливу візуальну мову ми відкриваємо діалог про сексуальну культуру, свободу самовираження та право кожного бути собою.</p>
+      <div>
+        <p class="slogan">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#E0261B" stroke-width="5" stroke-linecap="round"><line x1="20" y1="3" x2="20" y2="37"/><line x1="5.3" y1="11.5" x2="34.7" y2="28.5"/><line x1="5.3" y1="28.5" x2="34.7" y2="11.5"/></g></svg>
+          Express, not suppress
+        </p>
+        <div class="soon">
+          <span><span class="dot"></span>Перша колекція — скоро</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span>Ми всі народжені, щоб відчувати</span>
+    <span>© 2026 Born To · Україна</span>
+  </footer>
+</body>
+</html>
