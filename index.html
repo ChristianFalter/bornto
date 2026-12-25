@@ -22,8 +22,8 @@
 html{background:var(--paper);-webkit-text-size-adjust:100%}
 body{font:400 17px/24px Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
-#gl{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none;opacity:0;transition:opacity .7s}
-#gl.on{opacity:1}
+#gl,#ph{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none;opacity:0;transition:opacity .7s}
+#gl.on,#ph.on{opacity:1}
 
 section{position:relative;height:200vh;height:200svh;background:var(--bg);color:var(--fg)}
 .paper{--bg:var(--paper);--fg:var(--ink);--hot:var(--red)}
@@ -113,7 +113,7 @@ legend{font:500 13px/16px Inter,sans-serif;color:var(--muted);margin-bottom:6px}
 </style>
 </head>
 <body>
-<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="gl" aria-hidden="true"></canvas><canvas id="ph" aria-hidden="true"></canvas>
 <main>
   <section class="paper" id="hero" data-s="hero">
     <div class="back"><div class="pin"><div class="big fit"><span>Born</span><span>to</span></div></div></div>
@@ -201,6 +201,6 @@ legend{font:500 13px/16px Inter,sans-serif;color:var(--muted);margin-bottom:6px}
     </div></div>
   </section>
 </main>
-<script type="module" src="app.js?v=1798230602"></script>
+<script type="module" src="app.js?v=1798232451"></script>
 </body>
 </html>
