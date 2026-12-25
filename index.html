@@ -86,10 +86,10 @@ section{position:relative;height:200vh;height:200svh;background:var(--bg);color:
 #try .pin{position:relative;height:100%;overflow:visible;padding-bottom:0}
 #try .front .pin{height:auto;min-height:100vh;min-height:100svh}
 #try .front{position:relative;inset:auto}
-/* 32 видимого проміжку між верхнім рядком і великим словом та маківкою: низ літер логотипа на 4 px вище за його рамку, верх літер слова на .092em нижче за рядок */
+/* 32 видимого проміжку між верхнім рядком і великим словом та маківкою: низ літер логотипа на 1 px вище за його рамку, верх літер слова на .092em нижче за рядок */
 #try{--head-gap:32px}
-#try .tag{margin-bottom:calc(var(--head-gap) - 4px)}
-#try .big{pointer-events:none;bottom:auto;top:calc(var(--top) + 24px + var(--head-gap) - 4px);line-height:.9}
+#try .tag{margin-bottom:calc(var(--head-gap) - 1px)}
+#try .big{pointer-events:none;bottom:auto;top:calc(var(--top) + 24px + var(--head-gap) - 1px);line-height:.9}
 #try .big span{margin-top:-.092em}
 .drag{flex:1 1 auto;min-height:min(47vh,420px);min-height:min(47svh,420px);touch-action:pan-y;cursor:grab;position:relative;-webkit-user-select:none;user-select:none}
 .drag:active{cursor:grabbing}
@@ -263,6 +263,6 @@ legend{font:500 13px/16px Inter,sans-serif;color:var(--p2);margin-bottom:6px}
     </div></div>
   </section>
 </main>
-<script type="module" src="app.js?v=1798241895"></script>
+<script type="module" src="app.js?v=1798241981"></script>
 </body>
 </html>
