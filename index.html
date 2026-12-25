@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BORN TO</title>
 <meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#EDECE9">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Inter:wght@500&display=swap" rel="stylesheet">
@@ -13,7 +14,37 @@
 *{box-sizing:border-box;margin:0}
 body{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--body-gap);padding:var(--screen-inset-x) var(--screen-inset-x) var(--screen-inset-bottom);background:#EDECE9;color:#111;font:500 16px/24px Inter,-apple-system,sans-serif;text-align:center}
 h1{font:700 clamp(72px,18vw,200px)/1 Oswald,Impact,sans-serif;text-transform:uppercase;color:#E0261B}
+#in{display:inline-flex;align-items:center;gap:10px;height:44px;margin-top:12px;padding:0 18px 0 14px;border-radius:999px;background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1px #747775;font-weight:500;text-decoration:none}
+#in[hidden]{display:none}#in:focus-visible{outline:2px solid #E0261B;outline-offset:3px}#in svg{width:20px;height:20px}
 </style>
 </head>
-<body><h1>Born to</h1><p>Coming soon</p></body>
+<body>
+<h1>Born to</h1><p id="m" role="status">Coming soon</p>
+<a id="in" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fscript.google.com%2Fmacros%2Fs%2FAKfycbzkEBxH8sfdOoXEHkyj9kFG87EqyoWxrW_vlbaN8cToKz0ax8fwJoxsr_wFxCKXPJLT%2Fexec"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Sign in with Google</a>
+<script>
+/* Сама сторінка лежить поруч зашифрованою (app.enc). Ключ віддає лише Google-скрипт власника, і тільки йому. */
+(async () => {
+  const S = 'bornto_key', m = document.getElementById('m'), P = {"x":"OnJlhfOx8IWnSHY_CeS8EuZv8rmzWWoz5judOcycJzg","y":"7_SkA-yytk1bnW8r0jbiknD8QWg4Q_bqPM1WJaFJNtU"}; let k = null, fresh = false;
+  const h = location.hash.match(/^#k=([\w-]{43})$/);
+  if (h) { k = h[1]; fresh = true; history.replaceState(null, '', location.pathname); }
+  else try { k = localStorage.getItem(S); } catch (e) {}
+  if (!k) return;
+  try {
+    m.textContent = 'Opening'; const E = { name: 'ECDH', namedCurve: 'P-256' }, c = crypto.subtle;
+    const r = await fetch('app.enc', { cache: 'no-cache' }); if (!r.ok) throw { net: 1 };
+    const a = new Uint8Array(await r.arrayBuffer()), epk = a.slice(0, 65);
+    const d = await c.importKey('jwk', { kty: 'EC', crv: 'P-256', ...P, d: k }, E, false, ['deriveBits']), e = await c.importKey('raw', epk, E, false, []);
+    const s = await c.importKey('raw', await c.deriveBits({ name: 'ECDH', public: e }, d, 256), 'HKDF', false, ['deriveKey']);
+    const g = await c.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: epk, info: new TextEncoder().encode('bornto-landing') }, s, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const z = await c.decrypt({ name: 'AES-GCM', iv: a.slice(65, 77) }, g, a.slice(77));
+    const t = await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    if (fresh) try { localStorage.setItem(S, k); } catch (e) {}
+    document.open(); document.write(t); document.close();
+  } catch (e) {
+    const net = e && (e.net || e instanceof TypeError); if (!net) try { localStorage.removeItem(S); } catch (x) {}
+    m.textContent = net ? 'Could not load the page. Check your connection and reload.' : 'Please sign in again.';
+  }
+})();
+</script>
+</body>
 </html>
