@@ -21,7 +21,7 @@
 <link rel="preload" as="image" type="image/avif" href="man/still-d.avif" media="(min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="font/oswald.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="font/inter.woff2" crossorigin>
-<link rel="modulepreload" href="app.js?v=1798327286">
+<link rel="modulepreload" href="app.js?v=1798327465">
 <script>/* знімок, карти й принт першої сцени просимо одразу, не чекаючи на код; забирає їх src/img.js */
 self.PRE={};if(!/^#(soft|3d)$/.test(location.hash)&&self.fetch)for(const u of ["man/man.webp","man/m1.webp","man/m2.webp","prints/dandy-dark.webp"])(PRE[u]=fetch(u,{priority:"low"})).catch(()=>{})</script>
 <style>
@@ -44,7 +44,7 @@ body{font:400 17px/24px Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:v
 /* стоп-кадр першої сцени: числа рахує still/enc.py з кадру S.hero в app.js (частки висоти екрана), змінився кадр — перезняти */
 #still{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip;transition:opacity .7s}#still.off{opacity:0}
 #still div{position:absolute;inset:0;bottom:-100lvh}#still picture{position:sticky;top:0;display:block;height:100vh;height:100lvh;overflow:hidden}
-#still{--l:.163826;--t:.13589;--s:.86411}
+#still{--l:.160511;--t:.135417;--s:.864583}
 #still img{position:absolute;display:block;width:auto;max-width:none;--H:100vh;left:calc(50% - var(--l)*var(--H));top:calc(var(--t)*var(--H));height:calc(var(--s)*var(--H))}
 @supports(height:1lvh){#still img{--H:100lvh}}
 #pw{position:absolute;inset:0 0 -100vh;inset:0 0 -100lvh;z-index:1;pointer-events:none;overflow:clip;visibility:hidden}
@@ -194,7 +194,7 @@ legend{font:500 13px/16px Inter,sans-serif;color:var(--p2);margin-bottom:6px}
 
 @media(min-width:900px) and (min-aspect-ratio:1/1){
   :root{--top:24px}
-  #still{--l:.235948;--t:.056792;--s:.943208}
+  #still{--l:.230679;--t:.056792;--s:.943208}
   .reel div{background:none}.reel video{width:auto;aspect-ratio:49/90;margin:0 auto}.reel div::after{content:none}
   .say{max-width:min(440px,34vw)}.say.speak .hand{color:var(--hot)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .front .big{-webkit-text-stroke-width:2px}
@@ -346,6 +346,6 @@ for(const s of document.querySelectorAll('#scenes section')){const b=s.getBoundi
 const w=[...s.querySelectorAll('.back .big span')].map(e=>{const y=e.getBoundingClientRect(),k=y.height*.08;ran.selectNodeContents(e);const x=ran.getBoundingClientRect();return[x.left,x.right,y.top+k,y.bottom-k]});
 for(const a of s.querySelectorAll('.arr')){const p=a.firstElementChild.getBoundingClientRect();a.classList.toggle('over',w.some(q=>q[0]<p.right+4&&q[1]>p.left-4&&q[2]<p.bottom&&q[3]>p.top))}}};
 const go=()=>{ask||=requestAnimationFrame(run)};addEventListener('DOMContentLoaded',()=>{addEventListener('scroll',go,{passive:true});addEventListener('resize',go);new MutationObserver(go).observe(document.documentElement,{attributeFilter:['class']});document.fonts?.ready.then(go);go()})}</script>
-<script type="module" src="app.js?v=1798327286"></script>
+<script type="module" src="app.js?v=1798327465"></script>
 </body>
 </html>
