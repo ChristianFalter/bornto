@@ -93,7 +93,11 @@ section{position:relative;height:200vh;height:200svh;background:var(--bg);color:
 #try .big span{margin-top:-.092em}
 .drag{flex:1 1 auto;min-height:min(47vh,420px);min-height:min(47svh,420px);touch-action:pan-y;cursor:grab;position:relative;-webkit-user-select:none;user-select:none}
 .drag:active{cursor:grabbing}
-.turn{position:absolute;right:0;bottom:12px;display:flex;align-items:center;gap:6px;font:500 13px/16px Inter,sans-serif;transition:opacity .3s}
+.turn{position:absolute;right:0;bottom:12px;font:500 13px/16px Inter,sans-serif;transition:opacity .3s;border:0;padding:0;color:inherit;background:none;cursor:inherit}
+.turn span{display:flex;align-items:center;gap:6px}.turn i{font-style:normal}.turn .t2,.real .turn .t3,.turn .mo{display:none}.real .turn .t2{display:flex}
+.real .turn{padding:8px 12px;background:var(--bg);white-space:nowrap;transition:opacity .3s,background-color .35s}
+@media(hover:hover) and (pointer:fine){.turn .mo{display:block}.turn .tc{display:none}.real .turn{cursor:pointer}}
+.turn.used:not(:focus-visible){opacity:0}
 .turn svg{width:16px;height:16px}
 /* Панель на всю ширину без заокруглень, вміст на лінії Screen inset-x. Скло одне на всю панель: під ним живуть ноги фігури й дві м'які плями кольору.
    pc тло, pt текст, p2 другий текст, pl лінії, on вибране, go кнопка. Без розмиття або з «зменшити прозорість» панель суцільна й обернена до сцени */
@@ -235,7 +239,7 @@ legend{font:500 13px/16px Inter,sans-serif;color:var(--p2);margin-bottom:6px}
     <div class="back"><div class="pin"><div class="big fit word"><span>L on M</span></div></div></div>
     <div class="front"><div class="pin">
       <div class="tag"><a class="logo" href="#hero" aria-label="Born To, back to the top"><svg aria-hidden="true"><use href="#logo"/></svg></a><b>Try it on (08)</b></div>
-      <div class="drag" id="drag"><span class="turn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-2.8 4-5 9-5s9 2.2 9 5-4 5-9 5"/><path d="m15 14-3 3 3 3"/></svg>Drag to turn</span></div>
+      <div class="drag" id="drag"><button type="button" class="turn" id="swap"><span class="t3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-2.8 4-5 9-5s9 2.2 9 5-4 5-9 5"/><path d="m15 14-3 3 3 3"/></svg>Drag to turn</span><span class="t2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><i class="tc">Swipe to switch</i><i class="mo">Click to switch</i></span></button></div>
       <form class="card" onsubmit="return false">
         <div class="verdict" aria-live="polite"><b id="v1"></b><p id="v2"></p></div>
         <fieldset><legend>Body size</legend><div class="seg" id="fb"></div></fieldset>
@@ -263,6 +267,6 @@ legend{font:500 13px/16px Inter,sans-serif;color:var(--p2);margin-bottom:6px}
     </div></div>
   </section>
 </main>
-<script type="module" src="app.js?v=1798241981"></script>
+<script type="module" src="app.js?v=1798243876"></script>
 </body>
 </html>
