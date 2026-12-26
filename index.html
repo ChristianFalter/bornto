@@ -16,10 +16,20 @@
 <meta name="theme-color" content="#EDECE9">
 <link rel="icon" href="/favicon.svg?2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Спершу те, що видно на першому екрані: стоп-кадр людини, шрифти, код; далі знімок і принт для живої сцени -->
+<link rel="preload" as="image" type="image/avif" href="man/still-m.avif" media="not all and (min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="man/still-d.avif" media="(min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="font/oswald.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="font/inter.woff2" crossorigin>
+<link rel="modulepreload" href="app.js?v=1798297460">
+<script>/* знімок, карти й принт першої сцени просимо одразу, не чекаючи на код; забирає їх src/img.js */
+self.PRE={};if(!/^#(soft|3d)$/.test(location.hash)&&self.fetch)for(const u of ["man/man.webp","man/m1.webp","man/m2.webp","prints/dandy-dark.webp"])(PRE[u]=fetch(u,{priority:"low"})).catch(()=>{})</script>
 <style>
+/* Oswald і Inter: ті самі файли, що віддає Google Fonts, але зі свого сервера; -full лише для рідкісних знаків */
+@font-face{font-family:Oswald;font-weight:500 700;font-display:swap;src:url(font/oswald.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00AE,U+00B0,U+00B7,U+00BB,U+00D7,U+00E9,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032-2033,U+20AC,U+2122,U+2212}
+@font-face{font-family:Oswald;font-weight:500 700;font-display:swap;src:url(font/oswald-full.woff2) format("woff2");unicode-range:U+00A1-00A8,U+00AA,U+00AC-00AD,U+00AF,U+00B1-00B6,U+00B8-00BA,U+00BC-00D6,U+00D8-00E8,U+00EA-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200F,U+2016-2017,U+201F-2021,U+2023-2025,U+2027-2031,U+2034-206F,U+2191,U+2193,U+2215}
+@font-face{font-family:Inter;font-weight:400 600;font-display:swap;src:url(font/inter.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00AE,U+00B0,U+00B7,U+00BB,U+00D7,U+00E9,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032-2033,U+20AC,U+2122,U+2212}
+@font-face{font-family:Inter;font-weight:400 600;font-display:swap;src:url(font/inter-full.woff2) format("woff2");unicode-range:U+00A1-00A8,U+00AA,U+00AC-00AD,U+00AF,U+00B1-00B6,U+00B8-00BA,U+00BC-00D6,U+00D8-00E8,U+00EA-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200F,U+2016-2017,U+201F-2021,U+2023-2025,U+2027-2031,U+2034-206F,U+2191,U+2193,U+2215}
 /* Рівні відступів з iOS System 2.0: Screen, Body, Card, Cell. Вигляд: чорний, білий, червоний Born To */
 :root{--screen-inset-x:24px;--screen-inset-bottom:32px;--body-gap:12px;--body-inset-y:16px;--card-inset-x:16px;--card-inset-y:16px;--card-list-gap:8px;--cell-inset-x:16px;--cell-inset-y:10px;--cell-gap:10px;
 --paper:#EDECE9;--ink:#111;--red:#E0261B;--muted:#55524E;--head:Oswald,"Arial Narrow",Impact,sans-serif;--top:calc(16px + env(safe-area-inset-top,0px))}
@@ -31,6 +41,12 @@ body{font:400 17px/24px Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:v
 #gl.on,#ph.on{opacity:1}
 /* Фото живе всередині шести сцен, 3D-фігура всередині конструктора: обидві їдуть разом зі сторінкою й обрізаються по краю свого розділу самим браузером, а не скриптом */
 #scenes{position:relative}
+/* стоп-кадр першої сцени: числа рахує still/enc.py з кадру S.hero в app.js (частки висоти екрана), змінився кадр — перезняти */
+#still{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip;transition:opacity .7s}#still.off{opacity:0}
+#still div{position:absolute;inset:0;bottom:-100lvh}#still picture{position:sticky;top:0;display:block;height:100vh;height:100lvh;overflow:hidden}
+#still{--l:.163826;--t:.13589;--s:.86411}
+#still img{position:absolute;display:block;width:auto;max-width:none;--H:100vh;left:calc(50% - var(--l)*var(--H));top:calc(var(--t)*var(--H));height:calc(var(--s)*var(--H))}
+@supports(height:1lvh){#still img{--H:100lvh}}
 #pw{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip;visibility:hidden}
 #pw div{position:absolute;inset:0;bottom:calc(100svh - 100lvh)}
 #ph{position:sticky;display:block}
@@ -38,7 +54,7 @@ body{font:400 17px/24px Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:v
 .two #pw{visibility:visible}
 .two #tw{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip}
 .two #gl{position:absolute;display:block}
-@supports not (overflow:clip){#pw,.two #tw{clip-path:inset(0)}}
+@supports not (overflow:clip){#pw,#still,.two #tw{clip-path:inset(0)}}
 
 section{position:relative;height:200vh;height:200svh;background:var(--bg);color:var(--fg)}
 .paper{--bg:var(--paper);--fg:var(--ink);--hot:var(--red)}
@@ -123,6 +139,7 @@ legend{font:500 13px/16px Inter,sans-serif;color:var(--p2);margin-bottom:6px}
 .mods span{display:flex;align-items:center;justify-content:center;height:56px;box-shadow:inset 0 0 0 1px rgba(17,17,17,.14)}
 .mods span i{display:block;width:34px;height:42px;background:var(--p) 50%/contain no-repeat}
 .mods span.mono i{background:var(--tint);-webkit-mask:var(--p) 50%/contain no-repeat;mask:var(--p) 50%/contain no-repeat}
+.mods.wait i{visibility:hidden}
 .mods span b{font:600 12px/16px Inter,sans-serif;color:var(--ink)}
 .mods input:checked+span{box-shadow:inset 0 0 0 3px var(--on),inset 0 0 0 5px var(--gap)}
 .buy{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;padding:0 20px;background:var(--on);color:var(--ont);font:700 22px/1 var(--head);text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
@@ -148,6 +165,7 @@ legend{font:500 13px/16px Inter,sans-serif;color:var(--p2);margin-bottom:6px}
 
 @media(min-width:900px) and (min-aspect-ratio:1/1){
   :root{--top:24px}
+  #still{--l:.235948;--t:.056792;--s:.943208}
   .reel div{background:none}.reel video{width:auto;aspect-ratio:49/90;margin:0 auto}.reel div::after{content:none}
   .say{max-width:min(440px,34vw)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .front .big{-webkit-text-stroke-width:2px}
@@ -171,6 +189,7 @@ legend{font:500 13px/16px Inter,sans-serif;color:var(--p2);margin-bottom:6px}
   <div id="scenes"><div id="pw"><div><canvas id="ph" aria-hidden="true"></canvas></div></div>
   <section class="paper" id="hero" data-s="hero">
     <div class="back"><div class="pin"><div class="big fit"><span>Born</span><span>to</span></div></div></div>
+    <div id="still"><div><picture><source media="(min-width:900px) and (min-aspect-ratio:1/1)" type="image/avif" srcset="man/still-d.avif"><source type="image/avif" srcset="man/still-m.avif"><source media="(min-width:900px) and (min-aspect-ratio:1/1)" srcset="man/still-d.webp"><img src="man/still-m.webp" alt="" fetchpriority="high"></picture></div></div>
     <div class="front"><div class="pin">
       <div class="tag"><a class="logo" href="#hero" aria-label="Born To, back to the top"><svg aria-hidden="true"><use href="#logo"/></svg></a><b>(01)</b></div>
       <div class="big fit" aria-hidden="true"><span>Born</span><span>to</span></div>
@@ -267,6 +286,6 @@ legend{font:500 13px/16px Inter,sans-serif;color:var(--p2);margin-bottom:6px}
     </div></div>
   </section>
 </main>
-<script type="module" src="app.js?v=1798244626"></script>
+<script type="module" src="app.js?v=1798297460"></script>
 </body>
 </html>
