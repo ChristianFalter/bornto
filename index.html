@@ -21,7 +21,7 @@
 <link rel="preload" as="image" type="image/avif" href="man/still-d.avif" media="(min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="font/oswald.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="font/inter.woff2" crossorigin>
-<link rel="modulepreload" href="app.js?v=1798325928">
+<link rel="modulepreload" href="app.js?v=1798327286">
 <script>/* знімок, карти й принт першої сцени просимо одразу, не чекаючи на код; забирає їх src/img.js */
 self.PRE={};if(!/^#(soft|3d)$/.test(location.hash)&&self.fetch)for(const u of ["man/man.webp","man/m1.webp","man/m2.webp","prints/dandy-dark.webp"])(PRE[u]=fetch(u,{priority:"low"})).catch(()=>{})</script>
 <style>
@@ -102,7 +102,8 @@ section{position:relative;height:150vh;height:150svh;background:var(--bg);color:
 /* стрілки перемикають персонажів. На телефоні ряд над текстом, на лінії Screen inset-x; на широкому екрані обабіч людини. Зона дотику 56 */
 .arrows{display:none;justify-content:space-between;margin-top:auto;margin-bottom:calc(var(--sy,151px) + 8px)}.real .arrows{display:flex}
 .arr{width:56px;height:56px;border:0;padding:0;background:none;color:var(--hot);cursor:pointer;display:grid;align-items:center;touch-action:manipulation}.arr.next{justify-items:end}
-.arr svg{display:block;width:44px;overflow:visible;fill:none;stroke:currentColor;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 2px var(--bg)) drop-shadow(0 0 2px var(--bg))}
+.arr svg{display:block;width:44px;overflow:visible;fill:none;stroke:currentColor;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}/* тіні й світіння немає (його слово 27.12). Клас over ставить скрипт унизу сторінки, поки під стрілкою велике слово: воно того самого кольору, що й стрілка */
+.arr.over{color:var(--fg)}
 #drag .arrows{position:absolute;left:0;right:0;bottom:22%;margin:0;pointer-events:none}#drag .arr{pointer-events:auto}
 @media(hover:hover){.arr svg{transition:transform .2s}.arr.prev:hover svg{transform:translateX(-6px)}.arr.next:hover svg{transform:translateX(6px)}}
 .star{display:inline-block;width:.72em;height:.72em;vertical-align:-.02em;margin-right:.18em;color:var(--hot)}
@@ -198,7 +199,7 @@ legend{font:500 13px/16px Inter,sans-serif;color:var(--p2);margin-bottom:6px}
   .say{max-width:min(440px,34vw)}.say.speak .hand{color:var(--hot)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .front .big{-webkit-text-stroke-width:2px}
   /* внутрішні кінці стрілок за 32 % висоти екрана від осі людини */
-  .nav .arrows,#drag .arrows{position:absolute;left:0;right:0;top:58vh;bottom:auto;margin:0;pointer-events:none}
+  .nav .arrows,#drag .arrows{position:absolute;left:0;right:0;top:58vh;bottom:auto;margin:0;pointer-events:none}#drag .arrows{top:67vh}
   .arr{position:absolute;top:0;width:max(88px,14.6vh);height:max(56px,12vh);pointer-events:auto}.arr svg{width:100%;stroke-width:5.6}.arr.prev{right:calc(50% + 32vh)}.arr.next{left:calc(50% + 32vh)}
   @media(hover:hover) and (pointer:fine){.real #swap{display:none}}
   #try{--pw:max(460px,36vw)}#try .front .pin{display:grid;grid-template-columns:1fr var(--pw);grid-template-rows:auto 1fr;padding-top:0}
@@ -340,8 +341,11 @@ const q=home.getBoundingClientRect(),end=q.bottom,wide=innerWidth>=900&&innerWid
 for(const x of all){const m=x.big&&x.e.firstElementChild||x.e;let t=m.getBoundingClientRect().top,o=Math.min(1,Math.max(0,(t-end)/28));
 if(o<1&&(x.big||wide)){ran.selectNodeContents(m);if(wide&&x.big||ran.getBoundingClientRect().left>q.right+8)o=1}
 o=Math.round(o*50)/50;if(o!==x.o)set.push([x,o])}
-for(const[x,o]of set){x.o=o;x.e.style.opacity=o<1?o:''}};
-const go=()=>{ask||=requestAnimationFrame(run)};addEventListener('DOMContentLoaded',()=>{addEventListener('scroll',go,{passive:true});addEventListener('resize',go);go()})}</script>
-<script type="module" src="app.js?v=1798325928"></script>
+for(const[x,o]of set){x.o=o;x.e.style.opacity=o<1?o:''}
+for(const s of document.querySelectorAll('#scenes section')){const b=s.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)continue;
+const w=[...s.querySelectorAll('.back .big span')].map(e=>{const y=e.getBoundingClientRect(),k=y.height*.08;ran.selectNodeContents(e);const x=ran.getBoundingClientRect();return[x.left,x.right,y.top+k,y.bottom-k]});
+for(const a of s.querySelectorAll('.arr')){const p=a.firstElementChild.getBoundingClientRect();a.classList.toggle('over',w.some(q=>q[0]<p.right+4&&q[1]>p.left-4&&q[2]<p.bottom&&q[3]>p.top))}}};
+const go=()=>{ask||=requestAnimationFrame(run)};addEventListener('DOMContentLoaded',()=>{addEventListener('scroll',go,{passive:true});addEventListener('resize',go);new MutationObserver(go).observe(document.documentElement,{attributeFilter:['class']});document.fonts?.ready.then(go);go()})}</script>
+<script type="module" src="app.js?v=1798327286"></script>
 </body>
 </html>
