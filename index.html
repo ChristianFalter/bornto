@@ -21,7 +21,7 @@
 <link rel="preload" as="image" type="image/avif" href="man/still-d.avif" media="(min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="font/oswald.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="font/inter.woff2" crossorigin>
-<link rel="modulepreload" href="app.js?v=1798328841">
+<link rel="modulepreload" href="app.js?v=1798329055">
 <script>/* знімок, карти й принт першої сцени просимо одразу, не чекаючи на код; забирає їх src/img.js */
 self.PRE={};if(!/^#(soft|3d)$/.test(location.hash)&&self.fetch)for(const u of ["man/man.webp","man/m1.webp","man/m2.webp","prints/dandy-dark.webp"])(PRE[u]=fetch(u,{priority:"low"})).catch(()=>{})</script>
 <style>
@@ -154,7 +154,8 @@ section{position:relative;height:150vh;height:150svh;background:var(--bg);color:
 .verdict b{font:700 28px/32px var(--head);text-transform:uppercase}
 .verdict p{font-size:15px;line-height:20px;color:var(--p2)}
 fieldset{border:0;display:grid;gap:6px}
-legend{font:500 13px/16px Inter,sans-serif;color:var(--p2);margin-bottom:6px}
+/* назви полів великі й кольором content/primary (його слова 27.12) */
+legend{font:600 20px/24px Inter,sans-serif;letter-spacing:-.01em;color:var(--pt);margin-bottom:8px}
 .seg{display:flex;box-shadow:inset 0 0 0 1px var(--pl)}.seg label+label{box-shadow:inset 1px 0 0 var(--pl)}
 .seg label{flex:1;position:relative;cursor:pointer}
 .seg input,.mods input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -162,7 +163,7 @@ legend{font:500 13px/16px Inter,sans-serif;color:var(--p2);margin-bottom:6px}
 .seg input:checked+span{background:var(--on);color:var(--ont)}
 .seg input:focus-visible+span,.mods input:focus-visible+span{outline:2px solid var(--pt);outline-offset:2px;position:relative;z-index:1}
 /* зріст: лінійка від-до, квадратний бігунок, як усе на сторінці */
-.tall{display:none}.real .tall{display:grid}.rule{display:flex;align-items:center;gap:var(--cell-gap);font:500 13px/16px Inter,sans-serif;color:var(--p2)}
+.tall{display:none}.real .tall{display:grid}fieldset+fieldset{margin-top:4px}.rule{display:flex;align-items:center;gap:var(--cell-gap);font:500 15px/20px Inter,sans-serif;color:var(--p2)}
 #fh{--f:.5;flex:1;height:44px;margin:0;-webkit-appearance:none;appearance:none;background:linear-gradient(var(--on),var(--on)) 0 50%/calc(12px + (100% - 24px)*var(--f)) 3px no-repeat,linear-gradient(var(--pl),var(--pl)) 0 50%/100% 1px no-repeat;border-radius:0;cursor:pointer;touch-action:pan-y}
 #fh::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border:0;border-radius:0;background:var(--on)}#fh::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:0;background:var(--on)}#fh:focus-visible{outline:2px solid var(--pt);outline-offset:2px}
 .mods{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--card-list-gap)}
@@ -209,7 +210,7 @@ legend{font:500 13px/16px Inter,sans-serif;color:var(--p2);margin-bottom:6px}
   #try .back::after{left:auto;width:var(--pw);height:100%;background:radial-gradient(70% 40% at 0% 30%,var(--g1),transparent),radial-gradient(70% 40% at 100% 80%,var(--g2),transparent)}
   #try .big{right:var(--pw);top:0;bottom:0}#try .big span{margin-top:0}
   .mark b{right:calc(var(--pw) + 2*var(--screen-inset-x))}
-  .verdict b{font-size:36px;line-height:40px}
+  .verdict b{font-size:36px;line-height:40px}legend{font-size:22px;line-height:28px}
   .two #gl{position:sticky}
   .mods{grid-template-columns:repeat(8,1fr)}.mods span{height:48px}.mods span i{width:28px;height:36px}
 }
@@ -347,6 +348,6 @@ for(const s of document.querySelectorAll('#scenes section')){const b=s.getBoundi
 const w=[...s.querySelectorAll('.back .big span')].map(e=>{const y=e.getBoundingClientRect(),k=y.height*.08;ran.selectNodeContents(e);const x=ran.getBoundingClientRect();return[x.left,x.right,y.top+k,y.bottom-k]});
 for(const a of s.querySelectorAll('.arr')){const p=a.firstElementChild.getBoundingClientRect();a.classList.toggle('over',w.some(q=>q[0]<p.right+4&&q[1]>p.left-4&&q[2]<p.bottom&&q[3]>p.top))}}};
 const go=()=>{ask||=requestAnimationFrame(run)};addEventListener('DOMContentLoaded',()=>{addEventListener('scroll',go,{passive:true});addEventListener('resize',go);new MutationObserver(go).observe(document.documentElement,{attributeFilter:['class']});document.fonts?.ready.then(go);go()})}</script>
-<script type="module" src="app.js?v=1798328841"></script>
+<script type="module" src="app.js?v=1798329055"></script>
 </body>
 </html>
