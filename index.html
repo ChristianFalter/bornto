@@ -17,11 +17,11 @@
 <link rel="icon" href="/favicon.svg?2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!-- Спершу те, що видно на першому екрані: стоп-кадр людини, шрифти, код; далі знімок і принт для живої сцени -->
-<link rel="preload" as="image" type="image/avif" href="man/still-m.avif" media="not all and (min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="man/still-m2.avif" media="not all and (min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="preload" as="image" type="image/avif" href="man/still-d.avif" media="(min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="font/oswald.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="font/inter.woff2" crossorigin>
-<link rel="modulepreload" href="app.js?v=1798327941">
+<link rel="modulepreload" href="app.js?v=1798328841">
 <script>/* знімок, карти й принт першої сцени просимо одразу, не чекаючи на код; забирає їх src/img.js */
 self.PRE={};if(!/^#(soft|3d)$/.test(location.hash)&&self.fetch)for(const u of ["man/man.webp","man/m1.webp","man/m2.webp","prints/dandy-dark.webp"])(PRE[u]=fetch(u,{priority:"low"})).catch(()=>{})</script>
 <style>
@@ -32,23 +32,26 @@ self.PRE={};if(!/^#(soft|3d)$/.test(location.hash)&&self.fetch)for(const u of ["
 @font-face{font-family:Inter;font-weight:400 600;font-display:swap;src:url(font/inter-full.woff2) format("woff2");unicode-range:U+00A1-00A8,U+00AA,U+00AC-00AD,U+00AF,U+00B1-00B6,U+00B8-00BA,U+00BC-00D6,U+00D8-00E8,U+00EA-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200F,U+2016-2017,U+201F-2021,U+2023-2025,U+2027-2031,U+2034-206F,U+2191,U+2193,U+2215}
 /* Рівні відступів з iOS System 2.0: Screen, Body, Card, Cell. Вигляд: чорний, білий, червоний Born To */
 :root{--screen-inset-x:24px;--screen-inset-bottom:32px;--body-gap:12px;--body-inset-y:16px;--card-inset-x:16px;--card-inset-y:16px;--card-list-gap:8px;--cell-inset-x:16px;--cell-inset-y:10px;--cell-gap:10px;
---paper:#EDECE9;--ink:#111;--red:#E0261B;--muted:#55524E;--head:Oswald,"Arial Narrow",Impact,sans-serif;--top:calc(16px + env(safe-area-inset-top,0px))}
+--paper:#EDECE9;--ink:#111;--red:#E0261B;--muted:#55524E;--head:Oswald,"Arial Narrow",Impact,sans-serif;--top:calc(16px + env(safe-area-inset-top,0px));
+--under:100px}/* запас людини й фільму нижче за 100lvh: у Safari 26 сторінку видно ще й під згорнутим адресним рядком (56 px на iPhone) */
+@media(min-width:900px) and (min-aspect-ratio:1/1){:root{--under:0px}}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{background:var(--paper);-webkit-text-size-adjust:100%}
 body{font:400 17px/24px Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #gl,#ph{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none;opacity:0;transition:opacity .7s}
+#ph{height:calc(100vh + var(--under));height:calc(100lvh + var(--under))}
 #gl.on,#ph.on{opacity:1}
 /* Фото стоїть на місці всі шість сцен і ще екран після них, поки його накриває фільм (#film має z-index 2 і своє тло); 3D-фігура живе всередині конструктора й обрізається по його краю самим браузером */
 #scenes{position:relative}
 /* стоп-кадр першої сцени: числа рахує still/enc.py з кадру S.hero в app.js (частки висоти екрана), змінився кадр — перезняти */
 #still{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip;transition:opacity .7s}#still.off{opacity:0}
-#still div{position:absolute;inset:0;bottom:-100lvh}#still picture{position:sticky;top:0;display:block;height:100vh;height:100lvh;overflow:hidden}
-#still{--l:.160511;--t:.135417;--s:.864583}
+#still div{position:absolute;inset:0;bottom:-100lvh}#still picture{position:sticky;top:0;display:block;height:calc(100vh + var(--under));height:calc(100lvh + var(--under));overflow:hidden}
+#still{--l:.160511;--t:.135417;--s:1.003314}
 #still img{position:absolute;display:block;width:auto;max-width:none;--H:100vh;left:calc(50% - var(--l)*var(--H));top:calc(var(--t)*var(--H));height:calc(var(--s)*var(--H))}
 @supports(height:1lvh){#still img{--H:100lvh}}
-#pw{position:absolute;inset:0 0 -100vh;inset:0 0 -100lvh;z-index:1;pointer-events:none;overflow:clip;visibility:hidden}
-#pw div{position:absolute;inset:0;bottom:calc(100svh - 100lvh)}
+#pw{position:absolute;inset:0 0 calc(-100vh - var(--under));inset:0 0 calc(-100lvh - var(--under));z-index:1;pointer-events:none;overflow:clip;visibility:hidden}
+#pw div{position:absolute;inset:0;bottom:calc(100svh - 100lvh - var(--under))}
 #ph{position:sticky;display:block}
 #tw{display:contents}
 .two #pw{visibility:visible}
@@ -64,7 +67,7 @@ section{position:relative;height:150vh;height:150svh;background:var(--bg);color:
    край розділу проходить знизу вгору й міняє під ними колір і принт. Шар .nav на екран довший за розділ з обох боків, тож .pin у ньому стоїть, поки розділ заїжджає й виїжджає, а видно його лише в межах розділу (overflow:clip).
    Підпис один на всі сцени (#caps): app.js міняє його, щойно край розділу пройшов над ним */
 .back,.front,.nav{position:absolute;inset:0;pointer-events:none}
-@supports(overflow:clip){#scenes section,#film{overflow:clip}.nav,#film .reel{inset:-100vh 0;inset:-100lvh 0}}
+@supports(overflow:clip){#scenes section,#film{overflow:clip}.nav,#film .reel{inset:-100vh 0;inset:-100lvh 0}#film .reel{bottom:calc(-100lvh - var(--under))}}
 .nav{z-index:2}.nav button{pointer-events:auto}
 #caps{position:absolute;inset:0 0 -100vh;inset:0 0 -100lvh;z-index:2;pointer-events:none}
 .back{z-index:0}.front{z-index:2}
@@ -111,7 +114,7 @@ section{position:relative;height:150vh;height:150svh;background:var(--bg);color:
 /* фільм: вертикальне відео з магазину. На телефоні на весь екран, на широкому екрані колонкою посередині */
 #film{height:160vh;height:160svh;z-index:2;isolation:isolate}
 .reel{position:absolute;inset:0;z-index:1;pointer-events:none}
-.reel div,#film .pin{height:100vh;height:100lvh}
+.reel div,#film .pin{height:100vh;height:100lvh}.reel div{height:calc(100vh + var(--under));height:calc(100lvh + var(--under))}
 .reel div{position:sticky;top:0;overflow:hidden;background:var(--ink)}
 .reel video{display:block;width:100%;height:100%;object-fit:cover;background:var(--ink)}
 .reel div::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.26) 8%,rgba(0,0,0,.08) 16%,transparent 24%)}
@@ -223,7 +226,7 @@ legend{font:500 13px/16px Inter,sans-serif;color:var(--p2);margin-bottom:6px}
   <div id="scenes"><div id="pw"><div><canvas id="ph" aria-hidden="true"></canvas></div></div>
   <section class="paper" id="hero" data-s="hero">
     <div class="back"><div class="pin"><div class="big fit"><span>Born</span><span>to</span></div></div></div>
-    <div id="still"><div><picture><source media="(min-width:900px) and (min-aspect-ratio:1/1)" type="image/avif" srcset="man/still-d.avif"><source type="image/avif" srcset="man/still-m.avif"><source media="(min-width:900px) and (min-aspect-ratio:1/1)" srcset="man/still-d.webp"><img src="man/still-m.webp" alt="" fetchpriority="high"></picture></div></div>
+    <div id="still"><div><picture><source media="(min-width:900px) and (min-aspect-ratio:1/1)" type="image/avif" srcset="man/still-d.avif"><source type="image/avif" srcset="man/still-m2.avif"><source media="(min-width:900px) and (min-aspect-ratio:1/1)" srcset="man/still-d.webp"><img src="man/still-m2.webp" alt="" fetchpriority="high"></picture></div></div>
     <div class="front"><div class="pin">
       <div class="big fit" aria-hidden="true"><span>Born</span><span>to</span></div>
     </div></div>
@@ -344,6 +347,6 @@ for(const s of document.querySelectorAll('#scenes section')){const b=s.getBoundi
 const w=[...s.querySelectorAll('.back .big span')].map(e=>{const y=e.getBoundingClientRect(),k=y.height*.08;ran.selectNodeContents(e);const x=ran.getBoundingClientRect();return[x.left,x.right,y.top+k,y.bottom-k]});
 for(const a of s.querySelectorAll('.arr')){const p=a.firstElementChild.getBoundingClientRect();a.classList.toggle('over',w.some(q=>q[0]<p.right+4&&q[1]>p.left-4&&q[2]<p.bottom&&q[3]>p.top))}}};
 const go=()=>{ask||=requestAnimationFrame(run)};addEventListener('DOMContentLoaded',()=>{addEventListener('scroll',go,{passive:true});addEventListener('resize',go);new MutationObserver(go).observe(document.documentElement,{attributeFilter:['class']});document.fonts?.ready.then(go);go()})}</script>
-<script type="module" src="app.js?v=1798327941"></script>
+<script type="module" src="app.js?v=1798328841"></script>
 </body>
 </html>
