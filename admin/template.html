@@ -21,7 +21,7 @@
 <link rel="preload" as="image" type="image/webp" href="{{STILL_D}}" media="(min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="font/oswald.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="font/inter.woff2" crossorigin>
-<link rel="modulepreload" href="app5.js?v=1798403036">
+<link rel="modulepreload" href="app5.js?v=1798404559">
 <!-- Набір принтів. Цей рядок і стоп-кадри переписує адмінка bornto.co/admin -->
 <script type="application/json" id="set">{{SET}}</script>
 <script>/* знімок, карти й принт першої сцени просимо одразу, не чекаючи на код; забирає їх img.js */
@@ -357,6 +357,6 @@ for(const s of document.querySelectorAll('#scenes section')){const b=s.getBoundi
 const w=[...s.querySelectorAll('.back .big span')].map(e=>{const y=e.getBoundingClientRect(),k=y.height*.08;ran.selectNodeContents(e);const x=ran.getBoundingClientRect();return[x.left,x.right,y.top+k,y.bottom-k]});
 for(const a of s.querySelectorAll('.arr')){const p=a.firstElementChild.getBoundingClientRect();a.classList.toggle('over',w.some(q=>q[0]<p.right+4&&q[1]>p.left-4&&q[2]<p.bottom&&q[3]>p.top))}}};
 const go=()=>{ask||=requestAnimationFrame(run)};addEventListener('DOMContentLoaded',()=>{addEventListener('scroll',go,{passive:true});addEventListener('resize',go);new MutationObserver(go).observe(document.documentElement,{attributeFilter:['class']});document.fonts?.ready.then(go);go()})}</script>
-<script type="module" src="app5.js?v=1798403036"></script>
+<script type="module" src="app5.js?v=1798404559"></script>
 </body>
 </html>
