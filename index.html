@@ -21,7 +21,7 @@
 <link rel="preload" as="image" type="image/avif" href="man3/still-d3.avif" media="(min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="font/oswald.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="font/inter.woff2" crossorigin>
-<link rel="modulepreload" href="app.js?v=1798335000">
+<link rel="modulepreload" href="app.js?v=1798335772">
 <script>/* знімок, карти й принт першої сцени просимо одразу, не чекаючи на код; забирає їх src/img.js */
 self.PRE={};if(!/^#(soft|3d)$/.test(location.hash)&&self.fetch)for(const u of ["man3/man.webp","man3/m1.webp","man3/m2.webp","prints/dandy-dark.webp"])(PRE[u]=fetch(u,{priority:"low"})).catch(()=>{})</script>
 <style>
@@ -185,7 +185,7 @@ legend{font:600 20px/24px Inter,sans-serif;letter-spacing:-.01em;color:var(--pt)
 @media(hover:hover){.buy:hover{background:var(--pt);color:var(--gap)}}
 .buy svg,.btn svg{flex:none;width:24px;height:24px}
 .fine{font-size:13px;line-height:18px;color:var(--p2)}
-@media(max-width:480px){.seg label{flex:1 1 auto}.seg span{padding:0 6px}}
+@media(max-width:480px){.seg label{flex:1 1 0;min-width:0}.seg span{padding:0}}
 
 /* фінал */
 #end{height:auto;min-height:100vh;min-height:100svh}
@@ -309,7 +309,7 @@ legend{font:600 20px/24px Inter,sans-serif;letter-spacing:-.01em;color:var(--pt)
 
   <section id="try" class="paper" data-s="try">
     <div id="tw"><canvas id="gl" aria-hidden="true"></canvas></div>
-    <div class="back"><div class="pin"><div class="big fit word"><span>L on M</span></div></div></div>
+    <div class="back"><div class="pin"><div class="big fit word"><span>L on L</span></div></div></div>
     <div class="front"><div class="pin">
       <div class="tag"><i class="bar"></i></div>
       <div class="drag" id="drag"><button type="button" class="turn" id="swap" tabindex="-1" aria-hidden="true"><span class="t3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-2.8 4-5 9-5s9 2.2 9 5-4 5-9 5"/><path d="m15 14-3 3 3 3"/></svg>Drag to turn</span><span class="t2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><i class="tc">Swipe to switch</i><i class="mo">Click to switch</i></span></button></div>
@@ -355,6 +355,6 @@ for(const s of document.querySelectorAll('#scenes section')){const b=s.getBoundi
 const w=[...s.querySelectorAll('.back .big span')].map(e=>{const y=e.getBoundingClientRect(),k=y.height*.08;ran.selectNodeContents(e);const x=ran.getBoundingClientRect();return[x.left,x.right,y.top+k,y.bottom-k]});
 for(const a of s.querySelectorAll('.arr')){const p=a.firstElementChild.getBoundingClientRect();a.classList.toggle('over',w.some(q=>q[0]<p.right+4&&q[1]>p.left-4&&q[2]<p.bottom&&q[3]>p.top))}}};
 const go=()=>{ask||=requestAnimationFrame(run)};addEventListener('DOMContentLoaded',()=>{addEventListener('scroll',go,{passive:true});addEventListener('resize',go);new MutationObserver(go).observe(document.documentElement,{attributeFilter:['class']});document.fonts?.ready.then(go);go()})}</script>
-<script type="module" src="app.js?v=1798335000"></script>
+<script type="module" src="app.js?v=1798335772"></script>
 </body>
 </html>
