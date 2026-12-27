@@ -21,7 +21,7 @@
 <link rel="preload" as="image" type="image/avif" href="man3/still-d3.avif" media="(min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="font/oswald.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="font/inter.woff2" crossorigin>
-<link rel="modulepreload" href="app.js?v=1798395663">
+<link rel="modulepreload" href="app.js?v=1798395777">
 <script>/* знімок, карти й принт першої сцени просимо одразу, не чекаючи на код; забирає їх src/img.js */
 self.PRE={};if(!/^#(soft|3d)$/.test(location.hash)&&self.fetch)for(const u of ["man3/man.webp","man3/m1.webp","man3/m2.webp","prints/dandy-dark.webp"])(PRE[u]=fetch(u,{priority:"low"})).catch(()=>{})</script>
 <style>
@@ -80,7 +80,7 @@ section{position:relative;height:150vh;height:150svh;background:var(--bg);color:
 @property --mist{syntax:"<color>";inherits:true;initial-value:#EDECE9}
 .mark{position:absolute;inset:0;z-index:3;pointer-events:none;clip-path:inset(0);--mist:var(--bg);color:var(--logo,var(--hot));transition:color .35s,--mist .35s}
 #hero .mark{clip-path:inset(-100vh 0 0)}#end .mark{clip-path:inset(0 0 -100vh)}
-:root{--lh:min(7.2vh,64px);--lw:calc(var(--lh)*1.654);--lt:calc(min(16px,2vh) + env(safe-area-inset-top,0px))}
+:root{--lh:min(6.6vh,64px);--lw:calc(var(--lh)*1.654);--lt:calc(min(12px,1.8vh) + env(safe-area-inset-top,0px))}
 .mark svg,.home{position:fixed;display:block;top:var(--lt);left:calc(50% - var(--lw)/2);width:var(--lw);height:var(--lh)}
 /* широкий екран: поки під логотипом велике слово того ж кольору, він береться кольором тексту, як і стрілки */
 .mark.over{color:var(--logo,var(--fg))}.mark.over svg{filter:none}
@@ -206,13 +206,13 @@ legend{font:600 20px/24px Inter,sans-serif;letter-spacing:-.01em;color:var(--pt)
 @keyframes pulse{50%{opacity:.25}}
 
 @media(min-width:900px) and (min-aspect-ratio:1/1){
-  :root{--top:24px}
-  #still{--l:0.201247;--t:0.110430;--s:0.922903}
+  :root{--top:24px;--lh:min(7.2vh,64px);--lt:calc(min(16px,2vh) + env(safe-area-inset-top,0px))}
+  #still{--l:0.201247;--t:0.120748;--s:0.922903}
   .reel div{background:none}.reel video{width:auto;aspect-ratio:49/90;margin:0 auto}.reel div::after{inset:0 auto auto 50%;height:100%;aspect-ratio:49/90;transform:translateX(-50%)}
   .say{max-width:min(440px,34vw)}.say.speak .hand{color:var(--hot)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .front .big{-webkit-text-stroke-width:2px}
   /* внутрішні кінці стрілок за 32 % висоти екрана від осі людини */
-  .nav .arrows{position:absolute;left:0;right:0;top:62.5vh;bottom:auto;margin:0;pointer-events:none}
+  .nav .arrows{position:absolute;left:0;right:0;top:63.5vh;bottom:auto;margin:0;pointer-events:none}
   .arr{position:absolute;top:0;width:max(88px,14.6vh);height:max(56px,12vh);pointer-events:auto}.arr svg{width:100%;stroke-width:5.6}.arr.prev{right:calc(50% + 32vh)}.arr.next{left:calc(50% + 32vh)}
   #try{--pw:max(460px,36vw)}#try .front .pin{display:grid;grid-template-columns:1fr var(--pw);grid-template-rows:auto 1fr;padding-top:0}
   #try .tag{grid-column:1;margin-bottom:0;padding:var(--top) var(--screen-inset-x) 0 0}.drag{min-height:0}.turn{right:50%;bottom:24px;transform:translateX(50%);background:var(--bg);padding:8px 12px;white-space:nowrap}
@@ -359,6 +359,6 @@ for(const s of document.querySelectorAll('#scenes section')){const b=s.getBoundi
 const w=[...s.querySelectorAll('.back .big span')].map(e=>{const y=e.getBoundingClientRect(),k=y.height*.08;ran.selectNodeContents(e);const x=ran.getBoundingClientRect();return[x.left,x.right,y.top+k,y.bottom-k]});
 for(const a of s.querySelectorAll('.arr')){const p=a.firstElementChild.getBoundingClientRect();a.classList.toggle('over',w.some(q=>q[0]<p.right+4&&q[1]>p.left-4&&q[2]<p.bottom&&q[3]>p.top))}}};
 const go=()=>{ask||=requestAnimationFrame(run)};addEventListener('DOMContentLoaded',()=>{addEventListener('scroll',go,{passive:true});addEventListener('resize',go);new MutationObserver(go).observe(document.documentElement,{attributeFilter:['class']});document.fonts?.ready.then(go);go()})}</script>
-<script type="module" src="app.js?v=1798395663"></script>
+<script type="module" src="app.js?v=1798395777"></script>
 </body>
 </html>
