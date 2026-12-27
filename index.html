@@ -13,17 +13,19 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#EDECE9">
+<meta name="theme-color" content="#111111">
 <link rel="icon" href="/favicon.svg?2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!-- Спершу те, що видно на першому екрані: стоп-кадр людини, шрифти, код; далі знімок і принт для живої сцени -->
-<link rel="preload" as="image" type="image/avif" href="man3/still-m3.avif" media="not all and (min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
-<link rel="preload" as="image" type="image/avif" href="man3/still-d3.avif" media="(min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="man3/s-9dfc16122aea-m.webp" media="not all and (min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="man3/s-736bdb2c9274-d.webp" media="(min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="font/oswald.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="font/inter.woff2" crossorigin>
-<link rel="modulepreload" href="app.js?v=1798395851">
-<script>/* знімок, карти й принт першої сцени просимо одразу, не чекаючи на код; забирає їх src/img.js */
-self.PRE={};if(!/^#(soft|3d)$/.test(location.hash)&&self.fetch)for(const u of ["man3/man.webp","man3/m1.webp","man3/m2.webp","prints/dandy-dark.webp"])(PRE[u]=fetch(u,{priority:"low"})).catch(()=>{})</script>
+<link rel="modulepreload" href="app5.js?v=1798406527">
+<!-- Набір принтів. Цей рядок і стоп-кадри переписує адмінка bornto.co/admin -->
+<script type="application/json" id="set">{"v":1,"slides":[{"id":"s1","name":"Yin Yang","print":"yinyang.webp","w":35,"top":4,"x":0,"tee":"white","ink":"","bg":"black"},{"id":"s2","name":"Color Dandy","print":"dandy.webp","w":33.5,"top":8,"x":0,"tee":"white","ink":"","bg":"white"},{"id":"s3","name":"Nuclear Orgy","print":"nuclear.webp","w":33,"top":8,"x":0,"tee":"white","ink":"","bg":"black"},{"id":"s4","name":"Open Mouth","print":"mouth.webp","w":26,"top":8,"x":0,"tee":"turquoise","ink":"","bg":"white"},{"id":"s5","name":"Born to Kisses","print":"kisses.webp","w":24,"top":8,"x":0,"tee":"pink","ink":"","bg":"red"}],"at":1798406863480}</script>
+<script>/* знімок, карти й принт першої сцени просимо одразу, не чекаючи на код; забирає їх img.js */
+self.PRE={};if(!/^#(soft|3d)$/.test(location.hash)&&self.fetch)for(const u of ["man3/man.webp","man3/m1.webp","man3/m2.webp","prints/"+JSON.parse(document.getElementById("set").textContent).slides[0].print])(PRE[u]=fetch(u,{priority:"low"})).catch(()=>{})</script>
 <style>
 /* Oswald і Inter: ті самі файли, що віддає Google Fonts, але зі свого сервера; -full лише для рідкісних знаків */
 @font-face{font-family:Oswald;font-weight:500 700;font-display:swap;src:url(font/oswald.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00AE,U+00B0,U+00B7,U+00BB,U+00D7,U+00E9,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032-2033,U+20AC,U+2122,U+2212}
@@ -42,12 +44,13 @@ body{font:400 17px/24px Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:v
 #gl,#ph{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none;opacity:0;transition:opacity .7s}
 #ph{height:calc(100vh + var(--under));height:calc(100lvh + var(--under))}
 #gl.on,#ph.on{opacity:1}
-/* Фото стоїть на місці всі шість сцен і ще екран після них, поки його накриває фільм (#film має z-index 2 і своє тло); 3D-фігура живе всередині конструктора й обрізається по його краю самим браузером */
+/* Фото стоїть на місці всі п'ять сцен і ще екран після них, поки його накриває фільм (#film має z-index 2 і своє тло); 3D-фігура живе всередині конструктора й обрізається по його краю самим браузером */
 #scenes{position:relative}
-/* стоп-кадр першої сцени: числа рахує still/enc.py з кадру S.hero в app.js (частки висоти екрана), змінився кадр — перезняти */
+/* стоп-кадр першої сцени: числа рахує still/enc.py з кадру S.feel в app.js (частки висоти екрана), змінився кадр — перезняти.
+   Стоп-кадр знімає сама адмінка при публікації */
 #still{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip;transition:opacity .7s}#still.off{opacity:0}
 #still div{position:absolute;inset:0;bottom:-100lvh}#still picture{position:sticky;top:0;display:block;height:calc(100vh + var(--under));height:calc(100lvh + var(--under));overflow:hidden}
-#still{--l:.179577;--t:.108239;--s:1.254695}
+#still{--l:0.179839;--t:0.108871;--s:1.253226}
 #still img{position:absolute;display:block;width:auto;max-width:none;--H:100vh;left:calc(50% - var(--l)*var(--H));top:calc(var(--t)*var(--H));height:calc(var(--s)*var(--H))}
 @supports(height:1lvh){#still img{--H:100lvh}}
 #pw{position:absolute;inset:0 0 calc(-100vh - var(--under));inset:0 0 calc(-100lvh - var(--under));z-index:1;pointer-events:none;overflow:clip;visibility:hidden}
@@ -63,6 +66,9 @@ section{position:relative;height:150vh;height:150svh;background:var(--bg);color:
 .paper{--bg:var(--paper);--fg:var(--ink);--hot:var(--red)}
 .black{--bg:var(--ink);--fg:var(--paper);--hot:var(--red)}
 .red{--bg:var(--red);--fg:#fff;--hot:var(--ink)}
+/* тла, які можна вибрати в адмінці */
+.pink{--bg:#F5C4EA;--fg:var(--ink);--hot:var(--red)}
+.mint{--bg:#8FDDD2;--fg:var(--ink);--hot:var(--ink)}
 /* back лежить за людиною, front перед нею. У сценах по скролу їдуть лише великі слова (його слово 27.12). Людина (#pw), стрілки (.nav) і підпис (#caps) стоять на місці, як логотип;
    край розділу проходить знизу вгору й міняє під ними колір і принт. Шар .nav на екран довший за розділ з обох боків, тож .pin у ньому стоїть, поки розділ заїжджає й виїжджає, а видно його лише в межах розділу (overflow:clip).
    Підпис один на всі сцени (#caps): app.js міняє його, щойно край розділу пройшов над ним */
@@ -79,7 +85,7 @@ section{position:relative;height:150vh;height:150svh;background:var(--bg);color:
    обрізана по краю розділу: коли край проїжджає під логотипом, колір міняється рівно по ньому, як і фон. Робить це браузер, не скрипт. Посилання (.home) одне, прозоре, зверху */
 @property --mist{syntax:"<color>";inherits:true;initial-value:#EDECE9}
 .mark{position:absolute;inset:0;z-index:3;pointer-events:none;clip-path:inset(0);--mist:var(--bg);color:var(--logo,var(--hot));transition:color .35s,--mist .35s}
-#hero .mark{clip-path:inset(-100vh 0 0)}#end .mark{clip-path:inset(0 0 -100vh)}
+#feel .mark{clip-path:inset(-100vh 0 0)}#end .mark{clip-path:inset(0 0 -100vh)}
 :root{--lh:min(6.6vh,64px);--lw:calc(var(--lh)*1.654);--lt:calc(min(12px,1.8vh) + env(safe-area-inset-top,0px))}
 .mark svg,.home{position:fixed;display:block;top:var(--lt);left:calc(50% - var(--lw)/2);width:var(--lw);height:var(--lh)}
 /* широкий екран: поки під логотипом велике слово того ж кольору, він береться кольором тексту, як і стрілки */
@@ -104,14 +110,15 @@ section{position:relative;height:150vh;height:150svh;background:var(--bg);color:
 .say p{text-wrap:pretty}
 .say p span{padding:4px 10px;background:var(--fg);color:var(--bg);-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:33px;font-weight:500}
 /* п'ять ступенів: слово росте (data-k) і важчає */
-#feel .big{font-weight:500}#seek .big{font-weight:550}#speak .big{font-weight:600}#make .big{font-weight:650}
+#feel .big{font-weight:500;justify-content:flex-start;padding-top:25.35vh;padding-top:25.35lvh}/* його скриншот 27.12, 20:05: верх літер на лінії рота (155 см), тож слово тримається людини, а не екрана: 50 % − (155 − y)/h з FM в app.js; для FD число в широкому блоці нижче */
+#feel .big span{margin-top:-.132em}/* від верху рядка до верху літер */#seek .big{font-weight:550}#speak .big{font-weight:600}#make .big{font-weight:650}
 /* стрілки перемикають персонажів. На телефоні ряд над текстом, на лінії Screen inset-x; на широкому екрані обабіч людини. Зона дотику 56 */
 .arrows{display:none;justify-content:space-between;margin-top:auto;margin-bottom:calc(var(--sy,151px) + 8px)}.real .arrows{display:flex}
 /* телефон (його скриншот 27.12, 03:22): людина велика, стрілки біля передпліч, під рукавами, підпис притиснутий до низу. Усе рахується від svh і lvh, тож не рухається, коли панель Safari з'являється чи ховається */
 @media not all and (min-width:900px) and (min-aspect-ratio:1/1){
 .nav .arrows{position:absolute;margin:0;left:max(var(--screen-inset-x),env(safe-area-inset-left));right:max(var(--screen-inset-x),env(safe-area-inset-right));top:calc(60vh - 28px);top:min(60lvh - 28px,100svh - var(--sy,151px) - var(--screen-inset-bottom) - 60px)}
 .say{align-content:end}
-.say.feel .hand,.say.brk .hand{color:#fff}/* лежать на сірих і чорних штанах */
+.say.feel .hand,.say.brk .hand,.say.pink .hand,.say.mint .hand{color:#fff}/* лежать на сірих і чорних штанах */
 /* Safari 26: панель плаває поверх сторінки, її верх на 30 px вище за 100lvh. Підпис закінчується за 16 px над нею */
 @supports (-webkit-touch-callout:none) and (anchor-name:--a){#caps .pin{height:min(100lvh - 46px,100svh + 6px);padding-bottom:0}}}
 .arr{width:56px;height:56px;border:0;padding:0;background:none;color:var(--hot);cursor:pointer;display:grid;align-items:center;touch-action:manipulation}.arr.next{justify-items:end}
@@ -176,7 +183,7 @@ legend{font:600 20px/24px Inter,sans-serif;letter-spacing:-.01em;color:var(--pt)
 .tall{display:none}.real .tall{display:grid}fieldset+fieldset{margin-top:4px}.rule{display:flex;align-items:center;gap:var(--cell-gap);font:500 15px/20px Inter,sans-serif;color:var(--p2)}
 #fh{--f:.5;flex:1;height:44px;margin:0;-webkit-appearance:none;appearance:none;background:linear-gradient(var(--on),var(--on)) 0 50%/calc(12px + (100% - 24px)*var(--f)) 3px no-repeat,linear-gradient(var(--pl),var(--pl)) 0 50%/100% 1px no-repeat;border-radius:0;cursor:pointer;touch-action:pan-y}
 #fh::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border:0;border-radius:0;background:var(--on)}#fh::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:0;background:var(--on)}#fh:focus-visible{outline:2px solid var(--pt);outline-offset:2px}
-.mods{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--card-list-gap)}
+.mods{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--card-list-gap)}
 .mods label{position:relative;cursor:pointer}
 .mods span{display:flex;align-items:center;justify-content:center;height:56px;box-shadow:inset 0 0 0 1px rgba(17,17,17,.14)}
 .mods span i{display:block;width:34px;height:42px;background:var(--p) 50%/contain no-repeat}
@@ -207,10 +214,11 @@ legend{font:600 20px/24px Inter,sans-serif;letter-spacing:-.01em;color:var(--pt)
 
 @media(min-width:900px) and (min-aspect-ratio:1/1){
   :root{--top:24px;--lh:min(7.2vh,64px);--lt:calc(min(16px,2vh) + env(safe-area-inset-top,0px))}
-  #still{--l:0.201247;--t:0.120748;--s:0.922903}
+  #still{--l:0.202105;--t:0.121053;--s:0.878947}
   .reel div{background:none}.reel video{width:auto;aspect-ratio:49/90;margin:0 auto}.reel div::after{inset:0 auto auto 50%;height:100%;aspect-ratio:49/90;transform:translateX(-50%)}
   .say{max-width:min(440px,34vw)}.say.speak .hand{color:var(--hot)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .front .big{-webkit-text-stroke-width:2px}
+  #feel .big{padding-top:28.41vh;padding-top:28.41lvh}
   /* внутрішні кінці стрілок за 32 % висоти екрана від осі людини */
   .nav .arrows{position:absolute;left:0;right:0;top:63.5vh;bottom:auto;margin:0;pointer-events:none}
   .arr{position:absolute;top:0;width:max(88px,14.6vh);height:max(56px,12vh);pointer-events:auto}.arr svg{width:100%;stroke-width:5.6}.arr.prev{right:calc(50% + 32vh)}.arr.next{left:calc(50% + 32vh)}
@@ -222,7 +230,7 @@ legend{font:600 20px/24px Inter,sans-serif;letter-spacing:-.01em;color:var(--pt)
   .mark b{right:calc(var(--pw) + 2*var(--screen-inset-x))}
   .verdict b{font-size:36px;line-height:40px}legend{font-size:22px;line-height:28px}
   .two #gl{position:sticky}
-  .mods{grid-template-columns:repeat(8,1fr)}.mods span{height:48px}.mods span i{width:28px;height:36px}
+  .mods span{height:48px}.mods span i{width:28px;height:36px}
 }
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){#try{--pc:var(--ink);--pt:#fff;--p2:#C9C7C3;--pl:rgba(255,255,255,.28);--gap:var(--ink)}#try.dk{--pc:var(--paper);--pt:var(--ink);--p2:var(--muted);--pl:rgba(17,17,17,.28);--on:var(--red);--ont:#fff;--gap:#fff}}
 @media(prefers-reduced-transparency:reduce){#try{--pc:var(--ink);--pt:#fff;--p2:#C9C7C3;--pl:rgba(255,255,255,.28);--gap:var(--ink)}#try.dk{--pc:var(--paper);--pt:var(--ink);--p2:var(--muted);--pl:rgba(17,17,17,.28);--on:var(--red);--ont:#fff;--gap:#fff}.card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
@@ -235,19 +243,10 @@ legend{font:600 20px/24px Inter,sans-serif;letter-spacing:-.01em;color:var(--pt)
 <p class="vh" id="who" aria-live="polite"></p>
 <main>
   <div id="scenes"><div id="pw"><div><canvas id="ph" aria-hidden="true"></canvas></div></div>
-  <section class="paper" id="hero" data-s="hero">
-    <div class="back"><div class="pin"><div class="big fit"><span>Born</span><span>to</span></div></div></div>
-    <div id="still"><div><picture><source media="(min-width:900px) and (min-aspect-ratio:1/1)" type="image/avif" srcset="man3/still-d3.avif"><source type="image/avif" srcset="man3/still-m3.avif"><source media="(min-width:900px) and (min-aspect-ratio:1/1)" srcset="man3/still-d3.webp"><img src="man3/still-m3.webp" alt="" fetchpriority="high"></picture></div></div>
-    <div class="front"><div class="pin">
-      <div class="big fit" aria-hidden="true"><span>Born</span><span>to</span></div>
-    </div></div>
-    <div class="nav"><div class="pin"><div class="arrows"></div></div></div>
-    <div class="mark" aria-hidden="true"><svg aria-hidden="true"><use href="#logo"/></svg></div>
-  </section>
-
 <!-- П'ять ступенів свободи самовираження, від стриманого до вільного. data-k: наскільки велике слово -->
   <section class="black" id="feel" data-s="feel">
     <div class="back"><div class="pin"><div class="big fit" data-k=".56"><span>Feel</span></div></div></div>
+    <div id="still"><div><picture><source media="(min-width:900px) and (min-aspect-ratio:1/1)" srcset="man3/s-736bdb2c9274-d.webp"><img src="man3/s-9dfc16122aea-m.webp" alt="" fetchpriority="high"></picture></div></div>
     <div class="front"><div class="pin">
       <div class="big fit" data-k=".56" aria-hidden="true"><span>Feel</span></div>
     </div></div>
@@ -292,14 +291,13 @@ legend{font:600 20px/24px Inter,sans-serif;letter-spacing:-.01em;color:var(--pt)
   </section>
 
   <div id="caps"><div class="pin">
-    <div class="say paper hero on"><h1 class="vh">Born to</h1><p class="hand">break the silence</p><p><span>More than a clothing brand. Five degrees of freedom, and it all starts with a T‑shirt.</span></p></div>
-    <div class="say black feel"><p class="hand">quietly</p><p><span>It starts inside. You feel it long before you say it, and nobody has to know yet.</span></p></div>
+    <div class="say black feel on"><h1 class="vh">Born to</h1><p class="hand">quietly</p><p><span>It starts inside. You feel it long before you say it, and nobody has to know yet.</span></p></div>
     <div class="say paper seek"><p class="hand">carefully</p><p><span>You look for honest words about closeness, consent and respect. Every question is welcome.</span></p></div>
     <div class="say black speak"><p class="hand">out loud</p><p><span>You say it once, then again. Talking openly about sexual culture stops being a whisper.</span></p></div>
     <div class="say paper make"><p class="hand">in colour</p><p><span>You find a language of your own. Artists draw our prints, and your T‑shirt speaks for you.</span></p></div>
     <div class="say red brk"><p class="hand">without shame</p><p><span>You stop asking for permission. Be who you are, and let others be who they are.</span></p></div>
   </div></div>
-  </div><!-- /#scenes: фото сцен (#pw) закінчується тут, перед фільмом -->
+  </div><script>/* тло кожного слайда з набору, ще до першого кадру */self.paintSet=()=>{const s=JSON.parse(document.getElementById('set').textContent).slides,C={black:'black',white:'paper',red:'red',pink:'pink',turquoise:'mint'},all=Object.values(C);[...document.querySelectorAll('#scenes section')].forEach((e,i)=>{for(const x of [e,document.querySelectorAll('#caps .say')[i]]){x.classList.remove(...all);x.classList.add(C[s[i].bg])}})};paintSet()</script><!-- /#scenes: фото сцен (#pw) закінчується тут, перед фільмом -->
   <section class="black" id="film" data-s="film">
     <div class="back"><div class="pin"><div class="big fit"><span>Move</span></div></div></div>
     <div class="reel"><div><video id="reel" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback data-poster="https://shop.bornto.co/cdn/shop/files/preview_images/66ca22dcc0dc488797646abc94940b8d.thumbnail.0000000000.jpg" data-src="https://shop.bornto.co/cdn/shop/videos/c/vp/66ca22dcc0dc488797646abc94940b8d/66ca22dcc0dc488797646abc94940b8d.HD-720p-1.6Mbps-81820799.mp4" aria-label="Born To film: people in Born To clothes and gas masks in the hills of Zhevakhova Hora"></video></div></div>
@@ -359,6 +357,6 @@ for(const s of document.querySelectorAll('#scenes section')){const b=s.getBoundi
 const w=[...s.querySelectorAll('.back .big span')].map(e=>{const y=e.getBoundingClientRect(),k=y.height*.08;ran.selectNodeContents(e);const x=ran.getBoundingClientRect();return[x.left,x.right,y.top+k,y.bottom-k]});
 for(const a of s.querySelectorAll('.arr')){const p=a.firstElementChild.getBoundingClientRect();a.classList.toggle('over',w.some(q=>q[0]<p.right+4&&q[1]>p.left-4&&q[2]<p.bottom&&q[3]>p.top))}}};
 const go=()=>{ask||=requestAnimationFrame(run)};addEventListener('DOMContentLoaded',()=>{addEventListener('scroll',go,{passive:true});addEventListener('resize',go);new MutationObserver(go).observe(document.documentElement,{attributeFilter:['class']});document.fonts?.ready.then(go);go()})}</script>
-<script type="module" src="app.js?v=1798395851"></script>
+<script type="module" src="app5.js?v=1798406527"></script>
 </body>
 </html>
