@@ -21,7 +21,7 @@
 <link rel="preload" as="image" type="image/avif" href="man3/still-d3.avif" media="(min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="font/oswald.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="font/inter.woff2" crossorigin>
-<link rel="modulepreload" href="app.js?v=1798335772">
+<link rel="modulepreload" href="app.js?v=1798335872">
 <script>/* знімок, карти й принт першої сцени просимо одразу, не чекаючи на код; забирає їх src/img.js */
 self.PRE={};if(!/^#(soft|3d)$/.test(location.hash)&&self.fetch)for(const u of ["man3/man.webp","man3/m1.webp","man3/m2.webp","prints/dandy-dark.webp"])(PRE[u]=fetch(u,{priority:"low"})).catch(()=>{})</script>
 <style>
@@ -355,6 +355,6 @@ for(const s of document.querySelectorAll('#scenes section')){const b=s.getBoundi
 const w=[...s.querySelectorAll('.back .big span')].map(e=>{const y=e.getBoundingClientRect(),k=y.height*.08;ran.selectNodeContents(e);const x=ran.getBoundingClientRect();return[x.left,x.right,y.top+k,y.bottom-k]});
 for(const a of s.querySelectorAll('.arr')){const p=a.firstElementChild.getBoundingClientRect();a.classList.toggle('over',w.some(q=>q[0]<p.right+4&&q[1]>p.left-4&&q[2]<p.bottom&&q[3]>p.top))}}};
 const go=()=>{ask||=requestAnimationFrame(run)};addEventListener('DOMContentLoaded',()=>{addEventListener('scroll',go,{passive:true});addEventListener('resize',go);new MutationObserver(go).observe(document.documentElement,{attributeFilter:['class']});document.fonts?.ready.then(go);go()})}</script>
-<script type="module" src="app.js?v=1798335772"></script>
+<script type="module" src="app.js?v=1798335872"></script>
 </body>
 </html>
