@@ -17,13 +17,13 @@
 <link rel="icon" href="/favicon.svg?2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!-- Спершу те, що видно на першому екрані: стоп-кадр людини, шрифти, код; далі знімок і принт для живої сцени -->
-<link rel="preload" as="image" type="image/avif" href="man/still-m2.avif" media="not all and (min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
-<link rel="preload" as="image" type="image/avif" href="man/still-d.avif" media="(min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="man3/still-m3.avif" media="not all and (min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="man3/still-d3.avif" media="(min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="font/oswald.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="font/inter.woff2" crossorigin>
-<link rel="modulepreload" href="app.js?v=1798330581">
+<link rel="modulepreload" href="app.js?v=1798334196">
 <script>/* знімок, карти й принт першої сцени просимо одразу, не чекаючи на код; забирає їх src/img.js */
-self.PRE={};if(!/^#(soft|3d)$/.test(location.hash)&&self.fetch)for(const u of ["man/man.webp","man/m1.webp","man/m2.webp","prints/dandy-dark.webp"])(PRE[u]=fetch(u,{priority:"low"})).catch(()=>{})</script>
+self.PRE={};if(!/^#(soft|3d)$/.test(location.hash)&&self.fetch)for(const u of ["man3/man.webp","man3/m1.webp","man3/m2.webp","prints/dandy-dark.webp"])(PRE[u]=fetch(u,{priority:"low"})).catch(()=>{})</script>
 <style>
 /* Oswald і Inter: ті самі файли, що віддає Google Fonts, але зі свого сервера; -full лише для рідкісних знаків */
 @font-face{font-family:Oswald;font-weight:500 700;font-display:swap;src:url(font/oswald.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00AE,U+00B0,U+00B7,U+00BB,U+00D7,U+00E9,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2032-2033,U+20AC,U+2122,U+2212}
@@ -47,7 +47,7 @@ body{font:400 17px/24px Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:v
 /* стоп-кадр першої сцени: числа рахує still/enc.py з кадру S.hero в app.js (частки висоти екрана), змінився кадр — перезняти */
 #still{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip;transition:opacity .7s}#still.off{opacity:0}
 #still div{position:absolute;inset:0;bottom:-100lvh}#still picture{position:sticky;top:0;display:block;height:calc(100vh + var(--under));height:calc(100lvh + var(--under));overflow:hidden}
-#still{--l:.160511;--t:.135417;--s:1.003314}
+#still{--l:.144886;--t:.128788;--s:1.012311}
 #still img{position:absolute;display:block;width:auto;max-width:none;--H:100vh;left:calc(50% - var(--l)*var(--H));top:calc(var(--t)*var(--H));height:calc(var(--s)*var(--H))}
 @supports(height:1lvh){#still img{--H:100lvh}}
 #pw{position:absolute;inset:0 0 calc(-100vh - var(--under));inset:0 0 calc(-100lvh - var(--under));z-index:1;pointer-events:none;overflow:clip;visibility:hidden}
@@ -197,7 +197,7 @@ legend{font:600 20px/24px Inter,sans-serif;letter-spacing:-.01em;color:var(--pt)
 
 @media(min-width:900px) and (min-aspect-ratio:1/1){
   :root{--top:24px}
-  #still{--l:.230679;--t:.056792;--s:.943208}
+  #still{--l:.207845;--t:.046838;--s:.953162}
   .reel div{background:none}.reel video{width:auto;aspect-ratio:49/90;margin:0 auto}.reel div::after{content:none}
   .say{max-width:min(440px,34vw)}.say.speak .hand{color:var(--hot)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .front .big{-webkit-text-stroke-width:2px}
@@ -227,7 +227,7 @@ legend{font:600 20px/24px Inter,sans-serif;letter-spacing:-.01em;color:var(--pt)
   <div id="scenes"><div id="pw"><div><canvas id="ph" aria-hidden="true"></canvas></div></div>
   <section class="paper" id="hero" data-s="hero">
     <div class="back"><div class="pin"><div class="big fit"><span>Born</span><span>to</span></div></div></div>
-    <div id="still"><div><picture><source media="(min-width:900px) and (min-aspect-ratio:1/1)" type="image/avif" srcset="man/still-d.avif"><source type="image/avif" srcset="man/still-m2.avif"><source media="(min-width:900px) and (min-aspect-ratio:1/1)" srcset="man/still-d.webp"><img src="man/still-m2.webp" alt="" fetchpriority="high"></picture></div></div>
+    <div id="still"><div><picture><source media="(min-width:900px) and (min-aspect-ratio:1/1)" type="image/avif" srcset="man3/still-d3.avif"><source type="image/avif" srcset="man3/still-m3.avif"><source media="(min-width:900px) and (min-aspect-ratio:1/1)" srcset="man3/still-d3.webp"><img src="man3/still-m3.webp" alt="" fetchpriority="high"></picture></div></div>
     <div class="front"><div class="pin">
       <div class="big fit" aria-hidden="true"><span>Born</span><span>to</span></div>
     </div></div>
@@ -348,6 +348,6 @@ for(const s of document.querySelectorAll('#scenes section')){const b=s.getBoundi
 const w=[...s.querySelectorAll('.back .big span')].map(e=>{const y=e.getBoundingClientRect(),k=y.height*.08;ran.selectNodeContents(e);const x=ran.getBoundingClientRect();return[x.left,x.right,y.top+k,y.bottom-k]});
 for(const a of s.querySelectorAll('.arr')){const p=a.firstElementChild.getBoundingClientRect();a.classList.toggle('over',w.some(q=>q[0]<p.right+4&&q[1]>p.left-4&&q[2]<p.bottom&&q[3]>p.top))}}};
 const go=()=>{ask||=requestAnimationFrame(run)};addEventListener('DOMContentLoaded',()=>{addEventListener('scroll',go,{passive:true});addEventListener('resize',go);new MutationObserver(go).observe(document.documentElement,{attributeFilter:['class']});document.fonts?.ready.then(go);go()})}</script>
-<script type="module" src="app.js?v=1798330581"></script>
+<script type="module" src="app.js?v=1798334196"></script>
 </body>
 </html>
