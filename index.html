@@ -21,7 +21,7 @@
 <link rel="preload" as="image" type="image/avif" href="man3/still-d3.avif" media="(min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="font/oswald.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="font/inter.woff2" crossorigin>
-<link rel="modulepreload" href="app.js?v=1798334196">
+<link rel="modulepreload" href="app.js?v=1798335000">
 <script>/* знімок, карти й принт першої сцени просимо одразу, не чекаючи на код; забирає їх src/img.js */
 self.PRE={};if(!/^#(soft|3d)$/.test(location.hash)&&self.fetch)for(const u of ["man3/man.webp","man3/m1.webp","man3/m2.webp","prints/dandy-dark.webp"])(PRE[u]=fetch(u,{priority:"low"})).catch(()=>{})</script>
 <style>
@@ -47,7 +47,7 @@ body{font:400 17px/24px Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:v
 /* стоп-кадр першої сцени: числа рахує still/enc.py з кадру S.hero в app.js (частки висоти екрана), змінився кадр — перезняти */
 #still{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip;transition:opacity .7s}#still.off{opacity:0}
 #still div{position:absolute;inset:0;bottom:-100lvh}#still picture{position:sticky;top:0;display:block;height:calc(100vh + var(--under));height:calc(100lvh + var(--under));overflow:hidden}
-#still{--l:.144886;--t:.128788;--s:1.012311}
+#still{--l:.179577;--t:.108239;--s:1.254695}
 #still img{position:absolute;display:block;width:auto;max-width:none;--H:100vh;left:calc(50% - var(--l)*var(--H));top:calc(var(--t)*var(--H));height:calc(var(--s)*var(--H))}
 @supports(height:1lvh){#still img{--H:100lvh}}
 #pw{position:absolute;inset:0 0 calc(-100vh - var(--under));inset:0 0 calc(-100lvh - var(--under));z-index:1;pointer-events:none;overflow:clip;visibility:hidden}
@@ -104,6 +104,13 @@ section{position:relative;height:150vh;height:150svh;background:var(--bg);color:
 #feel .big{font-weight:500}#seek .big{font-weight:550}#speak .big{font-weight:600}#make .big{font-weight:650}
 /* стрілки перемикають персонажів. На телефоні ряд над текстом, на лінії Screen inset-x; на широкому екрані обабіч людини. Зона дотику 56 */
 .arrows{display:none;justify-content:space-between;margin-top:auto;margin-bottom:calc(var(--sy,151px) + 8px)}.real .arrows{display:flex}
+/* телефон (його скриншот 27.12, 03:22): людина велика, стрілки біля передпліч, під рукавами, підпис притиснутий до низу. Усе рахується від svh і lvh, тож не рухається, коли панель Safari з'являється чи ховається */
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+.nav .arrows{position:absolute;margin:0;left:max(var(--screen-inset-x),env(safe-area-inset-left));right:max(var(--screen-inset-x),env(safe-area-inset-right));top:calc(60vh - 28px);top:min(60lvh - 28px,100svh - var(--sy,151px) - var(--screen-inset-bottom) - 60px)}
+.say{align-content:end}
+.say.feel .hand,.say.brk .hand{color:#fff}/* лежать на сірих і чорних штанах */
+/* Safari 26: панель плаває поверх сторінки, її верх на 30 px вище за 100lvh. Підпис закінчується за 16 px над нею */
+@supports (-webkit-touch-callout:none) and (anchor-name:--a){#caps .pin{height:min(100lvh - 46px,100svh + 6px);padding-bottom:0}}}
 .arr{width:56px;height:56px;border:0;padding:0;background:none;color:var(--hot);cursor:pointer;display:grid;align-items:center;touch-action:manipulation}.arr.next{justify-items:end}
 .arr svg{display:block;width:44px;overflow:visible;fill:none;stroke:currentColor;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}/* тіні й світіння немає (його слово 27.12). Клас over ставить скрипт унизу сторінки, поки під стрілкою велике слово: воно того самого кольору, що й стрілка */
 .arr.over{color:var(--fg)}
@@ -348,6 +355,6 @@ for(const s of document.querySelectorAll('#scenes section')){const b=s.getBoundi
 const w=[...s.querySelectorAll('.back .big span')].map(e=>{const y=e.getBoundingClientRect(),k=y.height*.08;ran.selectNodeContents(e);const x=ran.getBoundingClientRect();return[x.left,x.right,y.top+k,y.bottom-k]});
 for(const a of s.querySelectorAll('.arr')){const p=a.firstElementChild.getBoundingClientRect();a.classList.toggle('over',w.some(q=>q[0]<p.right+4&&q[1]>p.left-4&&q[2]<p.bottom&&q[3]>p.top))}}};
 const go=()=>{ask||=requestAnimationFrame(run)};addEventListener('DOMContentLoaded',()=>{addEventListener('scroll',go,{passive:true});addEventListener('resize',go);new MutationObserver(go).observe(document.documentElement,{attributeFilter:['class']});document.fonts?.ready.then(go);go()})}</script>
-<script type="module" src="app.js?v=1798334196"></script>
+<script type="module" src="app.js?v=1798335000"></script>
 </body>
 </html>
