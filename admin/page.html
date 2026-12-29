@@ -119,6 +119,8 @@ section{position:relative;height:150vh;height:150svh;background:var(--bg);color:
 .say.feel .hand,.say.brk .hand,.say.pink .hand,.say.mint .hand{color:#fff}/* лежать на сірих і чорних штанах */
 /* Safari 26: панель плаває поверх сторінки, її верх на 30 px вище за 100lvh. Підпис закінчується за 16 px над нею */
 @supports (-webkit-touch-callout:none) and (anchor-name:--a){#caps .pin{height:min(100lvh - 46px,100svh + 6px);padding-bottom:0}}}
+/* слайди: по горизонталі палець гортає людей (app.js), по вертикалі й двома пальцями все робить браузер */
+#scenes section{touch-action:pan-y pinch-zoom}
 .arr{width:56px;height:56px;border:0;padding:0;background:none;color:var(--hot);cursor:pointer;display:grid;align-items:center;touch-action:manipulation}.arr.next{justify-items:end}
 .arr svg{display:block;width:44px;overflow:visible;fill:none;stroke:currentColor;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}/* тіні й світіння немає (його слово 27.12). Клас over ставить скрипт унизу сторінки, поки під стрілкою велике слово: воно того самого кольору, що й стрілка */
 .arr.over{color:var(--fg)}
@@ -352,7 +354,7 @@ const w=[...s.querySelectorAll('.back .big span')].map(e=>{const y=e.getBounding
 for(const a of s.querySelectorAll('.arr')){const p=a.firstElementChild.getBoundingClientRect();a.classList.toggle('over',w.some(q=>q[0]<p.right+4&&q[1]>p.left-4&&q[2]<p.bottom&&q[3]>p.top))}}};
 const go=()=>{ask||=requestAnimationFrame(run)};addEventListener('DOMContentLoaded',()=>{addEventListener('scroll',go,{passive:true});addEventListener('resize',go);new MutationObserver(go).observe(document.documentElement,{attributeFilter:['class']});document.fonts?.ready.then(go);go()})}</script>
 <script>/* звичайний відвідувач: одразу. Усередині адмінки (#draft): коли вона передасть чернетку */
-{const go=()=>{const s=document.createElement('script');s.type='module';s.src='/app5.js?v=1798542617';document.body.append(s)};
+{const go=()=>{const s=document.createElement('script');s.type='module';s.src='/app5.js?v=1798571608';document.body.append(s)};
 if(location.hash==='#draft'&&parent!==self){let on=0;addEventListener('message',e=>{if(on||e.source!==parent||!e.data?.set)return;on=1;self.PRINTS={};for(const k in e.data.files)PRINTS[k]=URL.createObjectURL(e.data.files[k]);
 document.getElementById('set').textContent=JSON.stringify(e.data.set);paintSet();go()});parent.postMessage({ready:1},'*')}else go()}</script>
 </body>
