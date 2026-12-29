@@ -21,7 +21,7 @@
 <link rel="preload" as="image" type="image/webp" href="man3/s-736bdb2c9274-d.webp" media="(min-width:900px) and (min-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="font/oswald.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="font/inter.woff2" crossorigin>
-<link rel="modulepreload" href="app5.js?v=1798406527">
+<link rel="modulepreload" href="app5.js?v=1798542617">
 <!-- Набір принтів. Цей рядок і стоп-кадри переписує адмінка bornto.co/admin -->
 <script type="application/json" id="set">{"v":1,"slides":[{"id":"s1","name":"Yin Yang","print":"yinyang.webp","w":35,"top":4,"x":0,"tee":"white","ink":"","bg":"black"},{"id":"s2","name":"Color Dandy","print":"dandy.webp","w":33.5,"top":8,"x":0,"tee":"white","ink":"","bg":"white"},{"id":"s3","name":"Nuclear Orgy","print":"nuclear.webp","w":33,"top":8,"x":0,"tee":"white","ink":"","bg":"black"},{"id":"s4","name":"Open Mouth","print":"mouth.webp","w":26,"top":8,"x":0,"tee":"turquoise","ink":"","bg":"white"},{"id":"s5","name":"Born to Kisses","print":"kisses.webp","w":24,"top":8,"x":0,"tee":"pink","ink":"","bg":"red"}],"at":1798406863480}</script>
 <script>/* знімок, карти й принт першої сцени просимо одразу, не чекаючи на код; забирає їх img.js */
@@ -159,12 +159,10 @@ section{position:relative;height:150vh;height:150svh;background:var(--bg);color:
 @media(hover:hover) and (pointer:fine){.turn .mo{display:block}.turn .tc{display:none}.real .turn{cursor:pointer}}
 .turn.used:not(:focus-visible){opacity:0;pointer-events:none}.turn:focus-visible{outline:2px solid;outline-offset:2px}
 .turn svg{width:16px;height:16px}
-/* Панель на всю ширину без заокруглень, вміст на лінії Screen inset-x. Скло одне на всю панель: під ним живуть ноги фігури й дві м'які плями кольору.
-   pc тло, pt текст, p2 другий текст, pl лінії, on вибране, go кнопка. Без розмиття або з «зменшити прозорість» панель суцільна й обернена до сцени */
-#try{--pc:rgba(255,255,255,.6);--pt:var(--ink);--p2:#3B3936;--pl:rgba(17,17,17,.22);--hl:rgba(255,255,255,.85);--on:var(--red);--ont:#fff;--gap:#fff}
-#try.dk{--pc:rgba(20,20,23,.6);--pt:#fff;--p2:#DCDDE0;--pl:rgba(255,255,255,.26);--hl:rgba(255,255,255,.22);--gap:var(--ink)}
-#try.rd{--logo:#fff;--pc:rgba(38,6,4,.55);--on:#fff;--ont:var(--ink)}
-#try .back::after{content:"";position:absolute;left:0;right:0;bottom:0;height:600px;pointer-events:none;background:radial-gradient(60% 38% at 6% 46%,var(--g1),transparent),radial-gradient(60% 38% at 96% 78%,var(--g2),transparent)}
+/* Панель на всю ширину без заокруглень, вміст на лінії Screen inset-x. Скло одне на всю панель: під ним живуть ноги фігури.
+   pc тло, pt текст, p2 другий текст, pl лінії, on вибране, go кнопка. Без розмиття або з «зменшити прозорість» панель суцільна біла */
+/* фон конструктора завжди білий, хоч який дизайн вибрано (його слово 28.12); кольори слайдів сюди не доходять */
+#try{--bg:#fff;--pc:rgba(255,255,255,.88);--pt:var(--ink);--p2:#3B3936;--pl:rgba(17,17,17,.22);--hl:rgba(255,255,255,.85);--on:var(--red);--ont:#fff;--gap:#fff}
 .card{-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);box-shadow:inset 0 .5px 0 var(--hl)}
 .card{display:grid;gap:var(--body-gap);margin:0 calc(-1*max(var(--screen-inset-x),env(safe-area-inset-right))) 0 calc(-1*max(var(--screen-inset-x),env(safe-area-inset-left)));padding:24px max(var(--screen-inset-x),env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom,0px)) max(var(--screen-inset-x),env(safe-area-inset-left));background:var(--pc);color:var(--pt);transition:background-color .35s,color .35s}
 .verdict{display:grid;gap:4px;min-height:80px;align-content:start}
@@ -224,16 +222,15 @@ legend{font:600 20px/24px Inter,sans-serif;letter-spacing:-.01em;color:var(--pt)
   .arr{position:absolute;top:0;width:max(88px,14.6vh);height:max(56px,12vh);pointer-events:auto}.arr svg{width:100%;stroke-width:5.6}.arr.prev{right:calc(50% + 32vh)}.arr.next{left:calc(50% + 32vh)}
   #try{--pw:max(460px,36vw)}#try .front .pin{display:grid;grid-template-columns:1fr var(--pw);grid-template-rows:auto 1fr;padding-top:0}
   #try .tag{grid-column:1;margin-bottom:0;padding:var(--top) var(--screen-inset-x) 0 0}.drag{min-height:0}.turn{right:50%;bottom:24px;transform:translateX(50%);background:var(--bg);padding:8px 12px;white-space:nowrap}
-  #try .card{grid-column:2;grid-row:1/3;align-content:center;margin-left:0;padding:24px 48px}
-  #try .back::after{left:auto;width:var(--pw);height:100%;background:radial-gradient(70% 40% at 0% 30%,var(--g1),transparent),radial-gradient(70% 40% at 100% 80%,var(--g2),transparent)}
+  #try .card{grid-column:2;grid-row:1/3;align-content:center;margin-left:0;padding:24px 48px;box-shadow:inset 1px 0 0 var(--pl)}/* лінія: сцена й панель однаково білі, а сусід у кадрі обрізаний рівно по краю панелі */
   #try .big{right:var(--pw);top:0;bottom:0}#try .big span{margin-top:0}
   .mark b{right:calc(var(--pw) + 2*var(--screen-inset-x))}
   .verdict b{font-size:36px;line-height:40px}legend{font-size:22px;line-height:28px}
   .two #gl{position:sticky}
   .mods span{height:48px}.mods span i{width:28px;height:36px}
 }
-@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){#try{--pc:var(--ink);--pt:#fff;--p2:#C9C7C3;--pl:rgba(255,255,255,.28);--gap:var(--ink)}#try.dk{--pc:var(--paper);--pt:var(--ink);--p2:var(--muted);--pl:rgba(17,17,17,.28);--on:var(--red);--ont:#fff;--gap:#fff}}
-@media(prefers-reduced-transparency:reduce){#try{--pc:var(--ink);--pt:#fff;--p2:#C9C7C3;--pl:rgba(255,255,255,.28);--gap:var(--ink)}#try.dk{--pc:var(--paper);--pt:var(--ink);--p2:var(--muted);--pl:rgba(17,17,17,.28);--on:var(--red);--ont:#fff;--gap:#fff}.card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){#try{--pc:#fff}}
+@media(prefers-reduced-transparency:reduce){#try{--pc:#fff}.card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -357,6 +354,6 @@ for(const s of document.querySelectorAll('#scenes section')){const b=s.getBoundi
 const w=[...s.querySelectorAll('.back .big span')].map(e=>{const y=e.getBoundingClientRect(),k=y.height*.08;ran.selectNodeContents(e);const x=ran.getBoundingClientRect();return[x.left,x.right,y.top+k,y.bottom-k]});
 for(const a of s.querySelectorAll('.arr')){const p=a.firstElementChild.getBoundingClientRect();a.classList.toggle('over',w.some(q=>q[0]<p.right+4&&q[1]>p.left-4&&q[2]<p.bottom&&q[3]>p.top))}}};
 const go=()=>{ask||=requestAnimationFrame(run)};addEventListener('DOMContentLoaded',()=>{addEventListener('scroll',go,{passive:true});addEventListener('resize',go);new MutationObserver(go).observe(document.documentElement,{attributeFilter:['class']});document.fonts?.ready.then(go);go()})}</script>
-<script type="module" src="app5.js?v=1798406527"></script>
+<script type="module" src="app5.js?v=1798542617"></script>
 </body>
 </html>
