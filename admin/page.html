@@ -354,7 +354,7 @@ const w=[...s.querySelectorAll('.back .big span')].map(e=>{const y=e.getBounding
 for(const a of s.querySelectorAll('.arr')){const p=a.firstElementChild.getBoundingClientRect();a.classList.toggle('over',w.some(q=>q[0]<p.right+4&&q[1]>p.left-4&&q[2]<p.bottom&&q[3]>p.top))}}};
 const go=()=>{ask||=requestAnimationFrame(run)};addEventListener('DOMContentLoaded',()=>{addEventListener('scroll',go,{passive:true});addEventListener('resize',go);new MutationObserver(go).observe(document.documentElement,{attributeFilter:['class']});document.fonts?.ready.then(go);go()})}</script>
 <script>/* звичайний відвідувач: одразу. Усередині адмінки (#draft): коли вона передасть чернетку */
-{const go=()=>{const s=document.createElement('script');s.type='module';s.src='/app5.js?v=1798571608';document.body.append(s)};
+{const go=()=>{const s=document.createElement('script');s.type='module';s.src='/app5.js?v=1798621564';document.body.append(s)};
 if(location.hash==='#draft'&&parent!==self){let on=0;addEventListener('message',e=>{if(on||e.source!==parent||!e.data?.set)return;on=1;self.PRINTS={};for(const k in e.data.files)PRINTS[k]=URL.createObjectURL(e.data.files[k]);
 document.getElementById('set').textContent=JSON.stringify(e.data.set);paintSet();go()});parent.postMessage({ready:1},'*')}else go()}</script>
 </body>
